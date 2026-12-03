@@ -6,11 +6,16 @@ The main advantage of this script is that it stores domain credentials as a secu
 
 ```mermaid
 flowchart TB
-    P1["`**Phase 1:** Login as local admin, copy over the 'Domain Rebuild' folder, start the 'Domain Rebuild' script, enter domain join credentials, the 'Domain Rebuild' folder is moved to root, VPN install, (1st) reboot.`"]
-    P2["`**Phase 2:** Login as local admin, the script will start and loop until the VPN is turned on, login to the VPN, wait for the script to confirm domain connectivity before it domain joins the computer, (2nd) reboot.`"]
-    P3["`**Phase 3:** Domain join (takes ~4min, depending), Login as local admin, the script will start and loop until the VPN is turned on, login to VPN, script runs gpupdate to populate computer certificates, installs the tech stack, deletes the 'Domain Rebuild' folders, (3rd) reboot.`"]
+    P1["<b>Phase 1</b><br>1. Login as local admin<br>2. Copy over the 'Domain Rebuild' folder<br>3. Start the 'Domain Rebuild' script<br>4. Enter domain join credentials<br>5. 'Domain Rebuild' folder is moved to root<br>6. VPN install<br>7. Reboot (1st)"]
+
+    P2["<b>Phase 2</b><br>1. Login as local admin<br>2. Script starts and loops until the VPN is on<br>3. Login to the VPN<br>4. Script confirms domain connectivity<br>5. Script domain joins the computer<br>6. Reboot (2nd)"]
+
+    P3["<b>Phase 3</b><br>1. Domain join completes (~4 min, varies)<br>2. Login as local admin<br>3. Script starts and loops until the VPN is on<br>4. Login to the VPN<br>5. Script runs gpupdate to populate computer certificates<br>6. Installs the tech stack<br>7. Deletes the 'Domain Rebuild' folders<br>8. Reboot (3rd)"]
 
     P1 --> P2 --> P3
+
+    classDef phase text-align:left,padding:10px
+    class P1,P2,P3 phase
 ```
 
 <br />
