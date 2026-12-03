@@ -5,16 +5,17 @@
 The main advantage of this script is that it stores domain credentials as a secured (AES) string (which are then deleted as part of the final step) and there are loops in place to ensure domain connectivity for the domain join and group policy update if needed (the connectivity loops also test domain credentials and allow you to re-enter them if invalid, pre-domain join). This is done because VPN connection quality can vary depending on network and can sometimes take awhile to connect. Below is a general overview of the domain rebuild and what to expect during each phase of the process:</p><br />
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": true, "wrappingWidth": 450, "nodeSpacing": 40, "rankSpacing": 50}}}%%
 flowchart TB
-    P1["<b>Phase 1</b><br>1. Login as local admin<br>2. Copy over the 'Domain Rebuild' folder<br>3. Start the 'Domain Rebuild' script<br>4. Enter domain join credentials<br>5. 'Domain Rebuild' folder is moved to root<br>6. VPN install<br>7. Reboot (1st)"]
+    P1["<b>PHASE 1</b><br>────────────<br>1. Login as local admin<br><br>2. Copy over the 'Domain Rebuild' folder<br><br>3. Start the 'Domain Rebuild' script<br><br>4. Enter domain join credentials<br><br>5. 'Domain Rebuild' folder is moved to root<br><br>6. VPN install<br><br>7. Reboot (1st)"]
 
-    P2["<b>Phase 2</b><br>1. Login as local admin<br>2. Script starts and loops until the VPN is on<br>3. Login to the VPN<br>4. Script confirms domain connectivity<br>5. Script domain joins the computer<br>6. Reboot (2nd)"]
+    P2["<b>PHASE 2</b><br>────────────<br>1. Login as local admin<br><br>2. Script starts and loops until the VPN is on<br><br>3. Login to the VPN<br><br>4. Script confirms domain connectivity<br><br>5. Script domain joins the computer<br><br>6. Reboot (2nd)"]
 
-    P3["<b>Phase 3</b><br>1. Domain join completes (~4 min, varies)<br>2. Login as local admin<br>3. Script starts and loops until the VPN is on<br>4. Login to the VPN<br>5. Script runs gpupdate to populate computer certificates<br>6. Installs the tech stack<br>7. Deletes the 'Domain Rebuild' folders<br>8. Reboot (3rd)"]
+    P3["<b>PHASE 3</b><br>────────────<br>1. Domain join completes (~4 min, varies)<br><br>2. Login as local admin<br><br>3. Script starts and loops until the VPN is on<br><br>4. Login to the VPN<br><br>5. Script runs gpupdate to populate computer certificates<br><br>6. Installs the tech stack<br><br>7. Deletes the 'Domain Rebuild' folders<br><br>8. Reboot (3rd)"]
 
     P1 --> P2 --> P3
 
-    classDef phase text-align:left,padding:10px
+    classDef phase fill:#f4f8fc,stroke:#2f6fb2,stroke-width:2px,color:#1a1a1a,padding:20px
     class P1,P2,P3 phase
 ```
 
