@@ -15,7 +15,7 @@ flowchart TB
 
     P1 --> P2 --> P3
 
-    classDef phase fill:#f4f8fc,stroke:#2f6fb2,stroke-width:2px,color:#1a1a1a,padding:20px
+    classDef phase fill:#FFFBE6,stroke:#2f6fb2,stroke-width:2px,color:#1a1a1a,padding:20px
     class P1,P2,P3 phase
 ```
 
